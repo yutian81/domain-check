@@ -347,6 +347,24 @@ export const HTML_CSS = `
     background-color: rgba(0,0,0,0.4);
     display: none;
 }
+#batchAddDialog {
+    width: min(960px, calc(100% - 2rem));
+    max-height: 90vh;
+    border: 0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    color: #243247;
+}
+#batchAddDialog::backdrop { background: rgb(0 0 0 / 45%); }
+#batchAddDialog h2 { margin-top: 0; }
+#batchAddDialog textarea { display: block; width: 100%; box-sizing: border-box; margin: .4rem 0; }
+#batchRegistrarTools, .batch-actions { margin-top: .75rem; }
+#batchResults { overflow-x: auto; }
+#batchResults table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+#batchResults th, #batchResults td { padding: .35rem; border-bottom: 1px solid #e4e9ee; text-align: left; }
+#batchResults input { width: 100%; min-width: 7.5rem; box-sizing: border-box; }
+.batch-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+
 .modal-content {
     background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(16px);

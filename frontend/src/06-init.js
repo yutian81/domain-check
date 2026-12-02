@@ -7,6 +7,7 @@ window.addEventListener('load', async () => {
     if (IS_ADMIN) {
         // 管理模式：绑定管理按钮事件
         document.getElementById('addDomainBtn').addEventListener('click', () => openDomainForm());
+        initBatchAdd();
         document.getElementById('exportDataBtn').addEventListener('click', exportData);
         document.getElementById('importDataBtn').addEventListener('click', importData);
 

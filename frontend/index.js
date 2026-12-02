@@ -48,6 +48,7 @@ function generateAdminHeader(siteName) {
         <h1 id="siteTitle"><i class="fas fa-clock"></i> ${siteName}</h1>
         <div class="action-buttons">
             <button id="addDomainBtn" class="action-btn add-btn"><i class="fas fa-plus"></i> 添加</button>
+            <button id="batchAddBtn" class="action-btn add-btn">批量添加</button>
             <button id="selectAllBtn" class="action-btn select-btn"><i class="fas fa-check-square"></i> 全选</button>
             <button id="batchDeleteBtn" class="action-btn del-btn"><i class="fas fa-trash"></i> 删除</button>
             <button id="exportDataBtn" class="action-btn export-btn"><i class="fas fa-download"></i> 导出</button>
@@ -124,6 +125,30 @@ function generateFormModal() {
     </div>`;
 }
 
+function generateBatchAddDialog() {
+    return `
+    <dialog id="batchAddDialog" aria-labelledby="batchAddTitle">
+        <h2 id="batchAddTitle">批量添加域名</h2>
+        <label for="batchDomainInput">域名清单，每行一个</label>
+        <textarea id="batchDomainInput" rows="5" placeholder="example.com&#10;example.net"></textarea>
+        <button type="button" id="batchPreviewBtn" class="action-btn add-btn">查询并预览</button>
+        <div id="batchRegistrarTools" hidden>
+            <label for="batchRegistrar">注册商</label>
+            <input id="batchRegistrar" type="text" list="batchRegistrars">
+            <datalist id="batchRegistrars"></datalist>
+            <label for="batchRegistrarURL">续费入口</label>
+            <input id="batchRegistrarURL" type="url" placeholder="https://">
+            <button type="button" id="batchApplyURL" class="action-btn add-btn">应用到同注册商域名</button>
+        </div>
+        <p id="batchStatus" role="status"></p>
+        <div id="batchResults"></div>
+        <div class="batch-actions">
+            <button type="button" id="batchCloseBtn" class="action-btn select-btn">关闭</button>
+            <button type="button" id="batchSaveBtn" class="action-btn add-btn" disabled>保存可添加域名</button>
+        </div>
+    </dialog>`;
+}
+
 export function HTML_TEMPLATE(siteName, siteIcon, bgimgURL, githubURL, blogURL, blogName, isAdmin = false, initialDomains = null) {
     const bgimgStyle = generateBgStyle(bgimgURL);
     const footerHTML = generateFooter(githubURL, blogURL, blogName);
@@ -157,6 +182,7 @@ export function HTML_TEMPLATE(siteName, siteIcon, bgimgURL, githubURL, blogURL, 
     ${headerHTML}
 
     ${formModal}
+    ${isAdmin ? generateBatchAddDialog() : ''}
 
     <!-- 续费弹窗（复用 toast 样式） -->
     <div id="renewOverlay" class="toast-overlay" style="display:none;">

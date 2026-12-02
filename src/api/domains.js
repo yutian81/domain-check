@@ -82,9 +82,10 @@ async function handlePostDomain(request, env) {
 
     try {
         const domainName = newDomainData.domain;
-        const originalDomainName = newDomainData.originalDomain || domainName;
-        const isEdit = originalDomainName !== domainName || 
-                       await env.DOMAIN_KV.get(DOMAIN_KEY_PREFIX + originalDomainName, { type: 'json' }) !== null;
+        const createOnly = new URL(request.url).searchParams.get('createOnly') === '1';
+        const originalDomainName = createOnly ? domainName : newDomainData.originalDomain || domainName;
+        const isEdit = !createOnly && (originalDomainName !== domainName ||
+                       await env.DOMAIN_KV.get(DOMAIN_KEY_PREFIX + originalDomainName, { type: 'json' }) !== null);
         const isPrimary = isPrimaryDomain(domainName);
         
         // --- WHOIS 自动填充逻辑 ---
